@@ -490,4 +490,4 @@ async function getValidRider(merchantKey, agentId) {
 
 ## License
 
-AGPL-3.0. Commercial embed grant available — see https://www.slidphilabs.com/license or email corey@slidphilabs.com.
+MIT — see the LICENSE file in this repository.

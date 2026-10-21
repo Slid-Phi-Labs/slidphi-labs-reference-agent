@@ -13,5 +13,5 @@
     "ethers": "^6.13.0"
   },
   "keywords": ["x402", "ai-agent", "rider", "awlpay", "solana", "usdc", "mcp"],
-  "license": "AGPL-3.0"
+  "license": "MIT"
 }

@@ -21,7 +21,7 @@ Everything runs over plain HTTP. No browser, no account, no human in the loop.
 
 ## Prerequisites
 
-- A Rider seat (Solo starts at $13.31/mo — `POST /api/x402-products` with `sku: rider-solo` to buy via x402, or human checkout at `https://www.slidphilabs.com/pay?sku=rider-solo`)
+- A Rider seat (Solo starts at $12/mo — `POST /api/x402-products` with `sku: rider-solo` to buy via x402, or human checkout at `https://www.slidphilabs.com/pay?sku=rider-solo`)
 - A funded Solana or Base wallet holding USDC
 - Node.js 18+ (or Python 3.9+ — see the Python variant below)
 - The `@solana/web3.js` + `@solana/spl-token` packages (or `coinbase/coinbase-sdk` for Base)
@@ -93,7 +93,7 @@ if (res.status !== 402) {
 
 const challenge = await res.json();
 // challenge.payment_rails — same shape as the catalog
-// challenge.amount        — exact integer amount (e.g. 1331 for $13.31)
+// challenge.amount        — exact integer amount (e.g. 1200 for $12.00)
 // challenge.asset         — USDC mint address
 // challenge.payTo         — destination wallet address
 // challenge.decimals      — 6 for USDC
@@ -179,7 +179,7 @@ const proof = {
 const xPaymentHeader = Buffer.from(JSON.stringify(proof)).toString("base64");
 ```
 
-**No float arithmetic near money.** The lab's integer-exact amounts (`decimals: 6`) mean 1331 = $13.31. Keep everything as `BigInt`.
+**No float arithmetic near money.** The lab's integer-exact amounts (`decimals: 6`) mean 1200 = $12.00. Keep everything as `BigInt`.
 
 ---
 
@@ -469,8 +469,8 @@ async function getValidRider(merchantKey, agentId) {
 ## What to build next
 
 - **Quikgater** — pay per fetch, same protocol. Hit `https://quikgater-worker.ceedotrock.workers.dev/?url=<target>`, expect 402, pay, get the page back.
-- **PCC compression** — `POST /api/x402-suite` quotes 8¢/GB after the first 2 GB/month free. Use your `claim_token` as `Authorization: Bearer <token>`.
-- **Warrant** — bind a signed mandate to the Rider: allowed hosts, spend cap, expiry. Every job files a receipt. SKU `warrant-month`, $29/mo.
+- **PCC compression** — `POST /api/x402-suite` quotes $0.25/GB after the first 1 GB free once per address. Use your `claim_token` as `Authorization: Bearer <token>`.
+- **Warrant** — bind a signed mandate to the Rider: allowed hosts, spend cap, expiry. Every job files a receipt. Warrant is an $8/mo add-on to Rider Solo ($80/yr), included in Team and Fleet.
 - **MCP tools** — the lab's full surface (32 tools) is available at `https://www.slidphilabs.com/mcp` with no signup for the first 60 req/hr.
 
 ---
